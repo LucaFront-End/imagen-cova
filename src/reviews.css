@@ -1,0 +1,148 @@
+.letters {
+  --letter: min(45vw, max(380px, 63svh), 720px);
+  --stock: #fff8e9;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.48' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: 1fr var(--letter);
+  align-content: center;
+  column-gap: 4vw;
+  padding: clamp(60px,9svh,150px) var(--page);
+  min-height: min(90svh,1060px);
+  color: var(--stock);
+  background: radial-gradient(ellipse at 73% 41%, #9f394a, #67162a 42%, #3d0816 80%, #330813);
+}
+.letters::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -10%;
+  background: linear-gradient(123deg,transparent 10%, #25021166 19%, transparent 35%, #d9877621 49%, #23000c44 56%, transparent 67%, #13030c77 85%),
+              var(--grain);
+  mix-blend-mode: soft-light;
+}
+.letters-heading { align-self: end }
+.letters h2 { font-size: clamp(64px,min(8.4vw,14svh),146px); line-height: .98; margin-top: .25em; letter-spacing: -.04em }
+.letters h2 em { display: block; color: #f4c6b5 }
+.letters-nav { align-self: start; margin-top: clamp(32px,5.4svh,78px) }
+.letters-pager { display: flex; align-items: center; gap: 16px; font-size: 12px; font-variant-numeric: tabular-nums }
+.letters-pager .circle { width: 48px; height: 48px; border-color: #fff8e989 }
+.letters-pager .circle:hover { color: var(--wine); background: var(--stock) }
+.letter-track { width: clamp(72px,7vw,134px); background: #fff8e93b }
+.letter-track i { display: block; width: 20%; height: 2px; background: var(--stock); transition: transform .6s var(--ease) }
+.letters-nav .text-link { margin-top: clamp(22px,4svh,48px); border-color: #fff7db70; font-size: clamp(13px,1vw,18px) }
+.correspondence { grid-area: 1 / 2 / 3 / 3; width: var(--letter); aspect-ratio: 1; align-self: center; position: relative; perspective: calc(var(--letter) * 4) }
+.envelope {
+  width: 100%;
+  height: 55%;
+  position: absolute;
+  bottom: 0;
+  background: linear-gradient(150deg,#a7655e,#6b2924);
+  transform: rotate(-5deg);
+  transition: transform 1.35s var(--ease);
+  box-shadow: 1px 2px 2px #23000bc9, 6px 9px 9px #23000b61, 26px 40px 40px -14px #1b000bac;
+}
+.envelope-lining {
+  position: absolute;
+  width: 100%;
+  height: 74%;
+  bottom: 99.8%;
+  background: var(--grain), linear-gradient(146deg,#f2b6a0,#c88170 78%);
+  clip-path: polygon(0 100%,49% 1%,50% .4%,51% 1%,100% 100%);
+  transform-origin: bottom;
+  transition: transform .75s ease-in-out;
+}
+.envelope-paper {
+  position: absolute;
+  inset: -79% 4% auto;
+  height: 126%;
+  color: #49202a;
+  transform: rotate(3deg);
+  transition: transform 1.15s .21s var(--ease);
+}
+.envelope-paper figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 9% 9% 15%;
+  text-align: center;
+  background: var(--grain), linear-gradient(155deg,#fffdf5 0%,#fff7e8 68%,#d5b599);
+  background-blend-mode: multiply;
+  box-shadow: 2px -1px 3px #44131221, 6px 8px 16px #45151e4d;
+  animation: post-letter .98s cubic-bezier(.23,.7,.16,1) both;
+}
+.envelope-paper figure::before { content: ''; position: absolute; inset: 4%; border: 1px solid #aa826650 }
+.review-stars { display: flex; justify-content: center; gap: .4em; color: #ae7751; font-size: calc(var(--letter) * .031) }
+.review-stars svg { width: 1em }
+.envelope-paper blockquote {
+  margin: .55em auto .65em;
+  font: 400 calc(var(--letter) * .0605)/1.1 var(--serif);
+  text-wrap: balance;
+  letter-spacing: -.015em;
+}
+.envelope-paper figcaption { font-size: calc(var(--letter) * .0226); text-transform: uppercase; font-weight: 600; letter-spacing: .15em }
+.envelope-face, .envelope-face i, .letter-next { position: absolute; inset: 0 }
+.envelope-face { filter: drop-shadow(0 -3px 5px #56172529) }
+.envelope-face i { background-blend-mode: soft-light }
+.envelope-face i:nth-child(1) {
+  background-image: var(--grain),linear-gradient(145deg,#e7a594,#ae5d59);
+  clip-path: polygon(0 0,61% 69%,0 100%);
+}
+.envelope-face i:nth-child(2) {
+  background-image: var(--grain),linear-gradient(325deg,#bb7466,#f7c8b8);
+  clip-path: polygon(100% 0,39% 69%,100% 100%);
+}
+.envelope-face i:last-child {
+  background-image: var(--grain),linear-gradient(153deg,#fcd9c0 15%,#dfa28d 70%,#d79687);
+  clip-path: polygon(0 100%,46% 49%,54% 49%,100% 100%);
+}
+.wax {
+  position: absolute;
+  left: 42%;
+  top: 35%;
+  width: 16%;
+  height: auto;
+  filter: drop-shadow(1px 4px 2px #1c0006a8) drop-shadow(6px 9px 8px #4208115e);
+  transition: transform .6s var(--ease);
+}
+.letter-next { top: -80%; touch-action: pan-y pinch-zoom }
+.letters[data-closed] .envelope { transform: translateY(-26%) rotate(5deg) }
+.letters[data-closed] .envelope-paper { transform: translateY(56%) scale(.9); transition-delay: 0s }
+.letters[data-closed] .envelope-lining { transform: rotateX(-179deg) }
+@keyframes post-letter {
+  0% { transform: translateY(52%) rotate(-10deg) scale(.92) }
+  60% { transform: translateY(-4%) rotate(1deg) }
+  100% { transform: none }
+}
+@media (hover:hover) {
+  .envelope:hover .wax { transform: rotate(10deg) scale(1.08) }
+  .envelope:hover .envelope-paper { transform: translateY(-4%) rotate(5deg); transition: transform .6s var(--ease) }
+}
+@media (max-height:640px) { .letters { --letter:min(43vw, 372px); min-height:auto } }
+@media (max-width:760px) {
+  .letters {
+    --letter: min(80vw, max(290px,47svh), 440px);
+    padding-block: clamp(46px,7svh,90px);
+    grid-template-columns: 100%;
+    text-align: center;
+    gap: clamp(26px,4.5svh,46px);
+    justify-items: center;
+    min-height: auto;
+  }
+  .letters-heading .eyebrow { justify-content: center }
+  .letters-heading .eyebrow::after { content:''; width:30px; height:1px; background:currentColor }
+  .letters h2 { font-size: min(10.8vw,68px); margin-top: 14px }
+  .letters h2 em { display:inline }
+  .correspondence { grid-area: auto }
+  .letters-nav { margin-top: 0 }
+  .letters-nav .text-link { margin-top: 20px }
+  .letters-pager { gap: 12px }
+  .letters-pager .circle { width: 44px; height: 44px }
+  .envelope-paper figcaption { font-size:max(9px,var(--letter) * .024) }
+}
+@media (max-width:760px) and (orientation:landscape) { .letters { --letter:min(72vw,358px) } }
+@media (prefers-reduced-motion:reduce) {
+  .letters[data-closed] .envelope, .letters[data-closed] .envelope-paper, .letters[data-closed] .envelope-lining { transform:none }
+}

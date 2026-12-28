@@ -1,0 +1,249 @@
+.lookbook {
+  position: relative;
+  z-index: 1;
+  color: #fff8ed;
+  background: #380813;
+}
+.look-stage {
+  --print: min(28vw, 39svh, 500px);
+  --gather: 1;
+  --unfold: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(25px, 5svh, 85px) 0 clamp(20px, 4svh, 76px);
+  background: radial-gradient(ellipse at 70% 35%,#842236,transparent 60%), linear-gradient(130deg,#6a1926,#390914 45%,#5b1121);
+}
+.silk { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none }
+.look-intro { text-align: center }
+.look-intro .eyebrow { justify-content: center; margin-bottom: clamp(12px, 2svh, 32px) }
+.look-intro .eyebrow::after { content: ''; height: 1px; background: currentColor; width: clamp(34px, 3.5vw, 70px) }
+.look-intro h2 { font-size: min(8.8vw, 11.8svh, 164px); line-height: 1 }
+
+.print {
+  display: block;
+  width: 100%;
+  background: #f9f4e9;
+  color: var(--ink);
+  padding: 3% 3% 0;
+  box-shadow: 0 1px 0 #c4b9a7, 0 6px 12px #15080729, 0 20px 60px #19020670;
+}
+.print-photo { display: block; overflow: hidden; aspect-ratio: .75; background: #c4ad93 }
+.print-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% top }
+.print-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4.5% 2.5% 5.5%;
+  font: italic 400 clamp(19px, calc(var(--print) * .081), 41px)/1 var(--serif);
+  letter-spacing: -.02em;
+}
+.print-index {
+  font: 500 clamp(10px,calc(var(--print) * .035),16px)/1 'DM Sans Variable', sans-serif;
+  letter-spacing: .075em;
+  font-variant-numeric: tabular-nums;
+}
+.print-label .arrow { display: none; height: .78em; width: .78em }
+.look-story {
+  font-size: clamp(16px, min(1.24vw,2.15svh), 22px);
+  line-height: 1.55;
+  letter-spacing: -.008em;
+  text-wrap: pretty;
+}
+.look-story h3 {
+  font: italic 400 clamp(48px, min(5.6vw,9svh),112px)/1.07 var(--serif);
+  letter-spacing: -.035em;
+}
+.look-palette {
+  display: flex;
+  height: clamp(14px,2.25svh,30px);
+  margin: clamp(18px,2.8svh,44px) 0;
+}
+.look-palette span { flex: 1; box-shadow: inset 0 0 0 1px #fff2 }
+.look-story p + p { margin-top: .65em }
+.look-booking { justify-self: start; margin-top: clamp(20px, 3.7svh, 48px) }
+
+/* Sin fijar la sección, cada foto se lee con su propia ficha. */
+.lookbook:not([data-pinned]) .look-gallery {
+  width: min(80%,1100px);
+  display: grid;
+  justify-items: center;
+  row-gap: 56px;
+  padding-block: 56px;
+}
+.lookbook:not([data-pinned]) .look-feature {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 10%;
+  align-items: center;
+  border-top: 1px solid #fff4;
+  padding-top: 56px;
+}
+.lookbook:not([data-pinned]) .look-booking { margin: 0; justify-self: center }
+
+/* Una sola pantalla de lectura y una distancia de scroll compartida por las tres fotos. */
+.lookbook[data-pinned]::after { content: ''; display: block; height: clamp(1420px, 268svh, 3600px) }
+.lookbook[data-pinned] .look-stage {
+  position: sticky;
+  top: var(--bar);
+  min-height: calc(100dvh - var(--bar));
+}
+[data-pinned] .look-intro {
+  opacity: calc(.35 + var(--unfold));
+  transform-origin: top;
+  transform: translateY(calc(60px * (1 - var(--unfold)))) scale(calc(1 - .2 * var(--gather)));
+}
+[data-pinned] .look-gallery {
+  flex: 1 0 auto;
+  position: relative;
+  display: grid;
+  width: min(100%,1960px);
+  grid-template-columns: 56% min(34%, 570px) 1fr;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  min-height: calc(var(--print) * 1.6);
+  touch-action: pan-y pinch-zoom;
+}
+[data-pinned] .look-feature { display: contents }
+[data-pinned] .print-slot {
+  /* La tarjeta queda centrada incluso antes del primer fotograma. */
+  --order: 0;
+  --side: var(--order);
+  --swing: 0;
+  --lift: 0;
+  --recede: 0;
+  --fan: calc(var(--order) * (1 - var(--gather)));
+  --deck: calc(var(--gather) * var(--unfold));
+  --x: calc(var(--fan) * (var(--unfold) * 87% + 4%) + var(--deck) * (var(--side) * 20% + var(--swing) * 29%));
+  --y: calc((1 - var(--unfold)) * 15% + var(--fan) * var(--order) * 6% + var(--deck) * (1 - var(--lift)) * 2%);
+  --spin: calc(var(--fan) * (var(--unfold) * 6deg + 2deg) + var(--deck) * (var(--side) * 9deg + var(--swing) * 4deg));
+  --size: calc(.85 + var(--gather) * (var(--lift) * .16 - .01 - .15 * var(--recede)));
+  /* En el cruce se ven solo la foto que sale y la que entra. */
+  opacity: calc(1 - var(--recede) + max(var(--swing), -1 * var(--swing)));
+  width: var(--print);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+  translate: calc(-50% - var(--gather) * min(21.6vw, 424px)) -50%;
+  transform: translate3d(var(--x), var(--y), 0) rotate(var(--spin)) scale(var(--size));
+}
+[data-pinned] .print-slot[data-active="true"] { --lift: 1; z-index: 3 }
+[data-pinned] .print {
+  filter: brightness(calc(1 - .31 * var(--gather) * (1 - var(--lift))));
+  transition: transform .5s var(--ease);
+  cursor: pointer;
+}
+.print:focus-visible { outline-color: white }
+[data-overview] .print-index { display: none }
+[data-pinned] .print-label { transition: color .26s }
+[data-pinned] .print-slot[data-active="false"] .print-label { color: transparent }
+[data-pinned] [data-overview] .print-slot .print-label { color: inherit }
+[data-overview] .print-label .arrow { display: block }
+@media (hover:hover) {
+  [data-overview] .print:hover { transform: translateY(-5%) rotate(calc(var(--order) * -6deg)) scale(1.045) }
+  .look-stage:not([data-overview]) .print-slot[data-active="false"] .print:hover { transform: translateY(-2%) }
+  .look-steer .circle:hover { color: var(--wine); background: #fff8ed; border-color: #fff8ed }
+}
+[data-pinned] .look-story, [data-pinned] .look-booking, .look-steer {
+  grid-column: 2;
+  transition: opacity .42s, transform .56s var(--ease), visibility 0s;
+}
+.look-steer {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(18px,2.8svh,44px);
+}
+.look-steer .circle { border-color: #fff8ed91 }
+.look-progress { display: flex; gap: 6px; width: clamp(90px,9vw,175px) }
+.look-progress span { height: 2px; flex: 1; background: currentColor; opacity: .28; transition: opacity .45s }
+.look-progress [data-current="true"] { opacity: 1 }
+[data-pinned] .look-story { grid-row: 2; align-self: start }
+[data-pinned] .look-booking { grid-row: 3 }
+[data-pinned] .look-story[aria-hidden="true"], [data-pinned] [data-overview] :is(.look-steer,.look-booking) {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(7px);
+  visibility: hidden;
+  transition: opacity .18s, transform .28s, visibility 0s .18s;
+}
+[data-pinned] .look-story[aria-hidden="false"] { transition-delay: .09s }
+[data-pinned] .look-story[aria-hidden="false"] .look-palette {
+  animation: swatches-in .72s .12s var(--ease) both;
+}
+@keyframes swatches-in { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+
+@media (min-width: 1051px) and (max-aspect-ratio: 3/2) {
+  .look-story { font-size: clamp(17px, min(1.45vw, 2.12svh), 22px) }
+  [data-pinned] .look-gallery { grid-template-columns: 56% min(36%,570px) 1fr }
+}
+@media (min-width: 761px) and (max-height: 690px) {
+  .look-stage { --print: min(25vw,36svh); padding-block: 20px }
+  .look-intro .eyebrow { display: none }
+  .look-story { font-size: 15px; line-height: 1.45 }
+  .look-story h3 { font-size: 7.5svh }
+  .look-palette { margin-block: 14px }
+  .look-steer { margin-bottom: 14px }
+  .look-booking { margin-top: 16px }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  [data-pinned] .look-gallery { grid-template-columns: 55% 40% 1fr }
+  .look-stage { --print: min(25.5vw,37svh) }
+}
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .look-stage { --print: min(53vw,26svh,330px); padding-block: clamp(14px,3.4svh,46px) }
+  .look-intro h2 { font-size: min(10.3vw,6.1svh) }
+  .look-intro .eyebrow { margin-bottom: 1.5svh }
+  [data-pinned] .look-intro { transform: translateY(calc(35px * (1 - var(--unfold)))) }
+  [data-pinned] .look-gallery {
+    --height: calc(var(--print) * 1.46);
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--height) auto auto;
+    width: min(100% - 2 * var(--gutter), 490px);
+  }
+  [data-pinned] .print-slot {
+    --x: calc(var(--deck) * (var(--side) * 22% + var(--swing) * 28%));
+    grid-area: 1 / 1 / 2 / 2;
+    translate: -50% -50%;
+  }
+  .print-label { font-size: clamp(16px,calc(var(--print) * .095),28px) }
+  .print-index { font-size: 10px }
+  .look-steer { grid-area: 1 / 1; justify-content: space-between; z-index: 4; pointer-events: none; margin-bottom: 0 }
+  .look-steer .circle { width: 40px; height: 40px; pointer-events: auto; background: #23050a56; backdrop-filter: blur(8px) }
+  .look-progress { display: none }
+  [data-pinned] .look-story { grid-area: 2 / 1; margin-top: clamp(18px,3.6svh,42px) }
+  .look-story { font-size: clamp(14px, min(3.85vw,1.87svh),18px); line-height: 1.44 }
+  .look-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.65svh; gap: 12px }
+  .look-story h3 { font-size: min(10.1vw,5.3svh); white-space: nowrap }
+  .look-palette { width: 29%; height: clamp(14px,2.3svh,23px); margin: 0 }
+  .look-story p + p { margin-top: .4em }
+  [data-pinned] .look-booking { grid-area: 3 / 1; margin-top: 2svh }
+  .lookbook:not([data-pinned]) .look-gallery { width: min(100% - 2 * var(--gutter), 490px); padding-block: 28px; row-gap: 36px }
+  .lookbook:not([data-pinned]) .look-feature { grid-template-columns: 1fr; gap: 26px; padding-top: 36px }
+  .lookbook:not([data-pinned]) .print-slot { width: 72%; max-width: 300px; justify-self: center }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 9/10) {
+  .look-stage { --print: min(28svh, 385px); padding-block: 4svh }
+  [data-pinned] .look-gallery { width: min(75vw, 650px) }
+  .look-story { font-size: clamp(17px, 1.75svh, 21px) }
+  .look-steer .circle { width: 50px; height: 50px }
+}
+@media (max-width: 760px) and (max-height: 738px) {
+  .look-stage { --print: min(51vw,24svh); padding-block: 14px }
+  .look-intro .eyebrow { display: none }
+  .look-story { font-size: 14px; line-height: 1.35 }
+  [data-pinned] .look-story { margin-top: 2.5svh }
+  .look-heading { margin-bottom: 1.2svh }
+  [data-pinned] .look-booking { margin-top: 1.35svh }
+}
+
+@media (max-height: 555px) {
+  .lookbook:not([data-pinned]) .look-intro h2 { font-size: clamp(34px, 7.3vw, 72px) }
+  .lookbook:not([data-pinned]) .look-story h3 { font-size: clamp(30px, 5.3vw, 52px) }
+  .lookbook:not([data-pinned]) .look-story { font-size: 15px }
+}

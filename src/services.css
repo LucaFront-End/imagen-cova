@@ -1,0 +1,240 @@
+/* Índice de asesorías */
+.services {
+  --type: min(4.95vw, 8.9svh, 108px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  row-gap: clamp(32px, 6.4svh, 96px);
+  min-height: calc(100svh - var(--bar));
+  padding: clamp(48px, 8svh, 126px) 0;
+  background: var(--paper);
+}
+.services > .eyebrow {
+  justify-content: center;
+  color: var(--wine);
+  font-family: 'DM Sans Variable',sans-serif;
+  font-size: clamp(11px,.86vw,16px);
+}
+.services > .eyebrow::after { content: ''; width: clamp(34px,3.5vw,70px); height: 1px; background: currentColor }
+.service-index {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  gap: .54em;
+  font: 400 var(--type)/1 var(--serif);
+  isolation: isolate;
+}
+.service-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4em;
+  position: relative;
+}
+.service-line:focus-within { z-index: 2 }
+.service-entry { font: inherit }
+.service-name {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  font: inherit;
+  letter-spacing: -.034em;
+  gap: .27em;
+  color: var(--ink);
+  transition: color .42s, opacity .45s;
+}
+.service-name:is(#color, #outfits, #armario) { font-style: italic }
+.service-name:is(#color,#morfologia) .service-window { order: 1 }
+.service-name:focus-visible { outline-offset: .09em; outline-color: var(--wine) }
+.service-name:active { color: var(--wine) }
+.service-name:active .service-crop img { scale: 1.05 }
+.service-flower {
+  flex: none;
+  width: .43em;
+  height: .43em;
+  color: var(--wine);
+  transition: transform .85s var(--ease);
+}
+.service-window {
+  --rise: 4deg;
+  position: relative;
+  width: 1.72em;
+  height: 1em;
+  flex: none;
+  pointer-events: none;
+}
+.service-crop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #dac2a8;
+  clip-path: inset(0 round 0);
+  transition: inset .62s var(--ease), clip-path .64s var(--ease), transform .68s var(--ease);
+}
+.service-crop img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease) }
+.service-name:is(#color,#visagismo,#shopping) .service-crop { clip-path: inset(0 round 50%) }
+.service-name:is(#estilo,#morfologia,#visagismo,#shopping) .service-window { --rise: -4deg }
+.service-open {
+  position: absolute;
+  bottom: 8%;
+  right: 9%;
+  width: .44em;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  color: var(--wine);
+  background: var(--paper);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .25s, transform .45s var(--ease);
+}
+.service-open .arrow { width: 56%; height: auto }
+.service-match { color: var(--wine); border-color: currentColor; gap: 1.2em }
+@media (hover:hover) and (pointer:fine) {
+  .service-index:has(.service-name:hover) .service-name:not(:hover) { opacity: .56 }
+  .service-line:has(.service-name:hover) { z-index: 3 }
+  .service-line:has(.service-name:hover) .service-flower { transform: rotate(90deg) }
+  .service-name:hover { color: var(--wine) }
+  .service-line .service-name:hover .service-crop {
+    inset: -.47em 0;
+    pointer-events: auto;
+    transform: scale(1.06) rotate(var(--rise));
+    clip-path: inset(0 round 0);
+  }
+  .service-name:hover .service-open { opacity: 1; transform: none; transition-delay: .12s }
+  .service-match:hover { background: var(--wine); color: var(--paper); border-color: var(--wine) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .service-line {
+      animation: set-type linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes set-type {
+      from { opacity: 0; translate: 0 .65em }
+      to { opacity: 1; translate: 0 0 }
+    }
+  }
+}
+@media (min-width:761px) and (max-height:640px) { .services { --type: min(4.95vw, 57px) } }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .services { --type: min(10.15vw, 5.8svh, 72px); row-gap: clamp(33px, 5.4svh, 62px); padding-block: clamp(42px, 7svh, 94px) }
+  .service-index { gap: .42em }
+  .service-line { flex-direction: column; gap: .42em }
+  .service-flower { display: none }
+  .service-name { gap: .31em; min-height: 44px }
+  .service-window { width: 1.84em; height: 1.1em }
+  .services > .eyebrow { gap: 10px; font-size: clamp(10px,1.7vw,13px) }
+  .services > .eyebrow::after { width: 30px }
+}
+@media (max-width:760px) and (max-height:610px) {
+  .services { --type: min(10.15vw, 43px) }
+}
+
+/* Ficha y guía de elección */
+.advisory.modal {
+  width: min(94vw, 980px);
+  max-height: 92dvh;
+  background-color: var(--paper);
+  animation: open-issue .65s var(--ease);
+}
+@keyframes open-issue { from { opacity: .2; transform: translateY(24px) scale(.96) } }
+.advisory .modal-body { padding: 0; max-height: 92dvh; overflow: auto; overscroll-behavior: contain }
+.advisory-layout { display: grid; grid-template-columns: 54% 46%; min-height: clamp(530px, 72svh, 645px) }
+.advisory .close { z-index: 2; color: var(--ink); background: var(--paper); border-color: transparent }
+.advisory .close:hover { background: var(--wine); color: white }
+.advisory-copy {
+  padding: clamp(38px,4vw,62px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(24px, 3.45svh, 50px);
+}
+.advisory-page { width: 100%; animation: enter .53s var(--ease) both }
+.advisory .eyebrow { color: var(--wine); font-size: 11px }
+.advisory-page h2 {
+  outline: none;
+  margin: 24px 0;
+  color: var(--wine);
+  font-size: clamp(52px,5.6vw,76px);
+  line-height: .99;
+  letter-spacing: -.034em;
+}
+.advisory-page h2 em { display: block }
+.advisory-page p:not(.eyebrow) { font-size: 16px; line-height: 1.55; text-wrap: pretty }
+.advisory-meta {
+  margin-top: 24px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.advisory-meta strong { font-weight: 600 }
+.advisory-nav { display: flex; gap: 17px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .04em }
+.advisory-nav .circle { width: 40px; height: 40px }
+.advisory-nav .arrow { width: 18px }
+.advisory-photo { position: relative; overflow: hidden; background: #d8b99b }
+.advisory-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.advisory-photo img:last-child { animation: turn-page .73s var(--ease) both }
+@keyframes turn-page { from { clip-path: inset(0 100% 0 0); scale: 1.12 } to { clip-path: inset(0); scale: 1 } }
+.advisory-options { border-top: 1px solid var(--line) }
+.advisory-options button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 20px 0;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: color .3s, padding .38s var(--ease);
+}
+.advisory-options button:hover { color: var(--wine); padding-left: 6px }
+.advisory-back { display: inline-flex; align-items: center; gap: 10px; font-size: 14px }
+.advisory-back:hover { color: var(--wine) }
+.advisory-options .arrow, .advisory-back .arrow { width: 18px }
+
+@media (min-width:741px) and (max-height:680px) {
+  .advisory-layout { min-height: 465px }
+  .advisory-copy { padding: 28px 42px; gap: 18px }
+  .advisory-page h2 { font-size: 50px; margin: 16px 0 }
+  .advisory .pill, .advisory-meta { margin-top: 18px }
+}
+@media (max-width:740px) {
+  .advisory.modal { width: min(94vw, 520px) }
+  .advisory-layout { display: flex; flex-direction: column-reverse; min-height: 0 }
+  .advisory-photo { height: min(33svh, 72vw); flex-shrink: 0 }
+  .advisory-copy { padding: 26px; gap: 20px }
+  .advisory-page h2 { font-size: clamp(40px,11.65vw,59px); margin: 16px 0 }
+  .advisory-page p:not(.eyebrow) { font-size: 15px; line-height: 1.48 }
+  .advisory .eyebrow { font-size: 10px }
+  .advisory-meta { margin-top: 16px; padding: 12px 0; font-size: 13px }
+  .advisory .pill { margin-top: 18px; min-height: 48px }
+  .advisory-options button { font-size: 15px; padding-block: 16px }
+}
+@media (max-width:395px) and (max-height:740px) {
+  .advisory-photo { height: 23svh }
+  .advisory-copy { padding: 20px; gap: 16px }
+  .advisory-page h2 { font-size: 38px; margin-block: 12px }
+  .advisory-page p:not(.eyebrow) { font-size: 14px }
+  .advisory-meta { margin-top: 13px; padding: 10px 0; font-size: 12px }
+}
