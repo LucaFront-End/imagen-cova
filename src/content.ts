@@ -46,7 +46,7 @@ export const covers = [
     title: ['Menos prendas,', 'más opciones.'],
     text: 'Vuelve a mirar tu armario. Aprende a combinar lo que ya tienes y a elegir lo que te falta.',
     action: 'Organizar mi armario',
-    section: 'armario',
+    section: 'servicios/fondo-de-armario',
     alt: 'Mujer con gabardina camel, camisa blanca y lentes oscuros.',
   },
 ]
@@ -101,7 +101,7 @@ export const services = [
     id: 'shopping', name: 'Personal shopping', duration: '4 h', price: '3,500',
     text: 'Hacemos una lista de compras según tu estilo y presupuesto. Te acompañamos a las tiendas para comparar cortes, telas y opciones que combinen con lo que ya tienes.',
   },
-]
+] as const
 
 export const courses = [
   {

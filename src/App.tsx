@@ -5,6 +5,8 @@ import { Lookbook } from './Lookbook'
 import { Studio } from './Studio'
 import { Reviews } from './Reviews'
 import { CoursePage, currentProgram } from './CoursePage'
+import { ServicePage } from './ServicePage'
+import { currentService, sessionPlace } from './serviceLinks'
 import { Services } from './Services'
 import { Courses } from './Courses'
 import { Colors, Footer } from './Sections'
@@ -75,7 +77,7 @@ function Booking({ initial, close }: { initial: string; close: () => void }) {
       {services.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}
     </select>
     <p className="booking-summary" aria-live="polite">
-      {service ? 'Presencial en CDMX · ' + service.duration + ' · $' + service.price + ' MXN' : 'Asesoría presencial en Ciudad de México'}
+      {service ? sessionPlace(service.id) + ' · ' + service.duration + ' · $' + service.price + ' MXN' : 'Asesoría presencial en Ciudad de México'}
     </p>
     <a className="pill primary" href={url} target="_blank" rel="noopener noreferrer">
       Continuar en WhatsApp <Arrow angle={-45} />
@@ -84,13 +86,13 @@ function Booking({ initial, close }: { initial: string; close: () => void }) {
   </Modal>
 }
 
-function Home({lastCourse}: {lastCourse?:number}) {
-  const [booking, setBooking] = useState<string | null>(null)
+function Home({lastCourse, setBooking}: {lastCourse?:number; setBooking:(id:string)=>void}) {
   useLayoutEffect(() => {
     const id = location.hash.slice(1)
-    if (id === 'inicio') window.scrollTo({top:0, behavior:'instant'})
-    if (!['probador', 'resenas', 'contacto'].includes(id) || scrollY !== 0) return
+    if (!id || id === 'inicio') window.scrollTo({top:0, behavior:'instant'})
+    if (!['servicios', 'probador', 'resenas', 'contacto'].includes(id)) return
     document.getElementById(id)?.scrollIntoView({behavior:'instant'})
+    if (id === 'servicios') document.getElementById('services-title')?.focus({preventScroll:true})
   }, [])
 
   return <>
@@ -108,24 +110,38 @@ function Home({lastCourse}: {lastCourse?:number}) {
       <Courses initial={lastCourse} />
     </main>
     <Footer book={() => setBooking('')} />
-    {booking !== null && <Booking initial={booking} close={() => setBooking(null)} />}
   </>
 }
 
 // Las rutas por fragmento se pueden abrir en Vite, en un host estático o en el HTML sin servidor.
+type Route = { course:number; service:number; lastCourse?:number }
+
+function readRoute(): Route {
+  return {course:currentProgram(), service:currentService()}
+}
+
 export default function App() {
-  const [route, setRoute] = useState<{course:number; lastCourse?:number}>(() => ({course:currentProgram()}))
+  const [route, setRoute] = useState(readRoute)
+  const [booking, setBooking] = useState<string | null>(null)
+
   useLayoutEffect(() => {
     function followRoute() {
-      const course = currentProgram()
+      const next = readRoute()
       const backToLibrary = location.hash === '#cursos'
-      setRoute(previous => previous.course === course ? previous : {
-        course, lastCourse: backToLibrary && previous.course >= 0 ? previous.course : undefined,
+      setBooking(null)
+      setRoute(previous => {
+        if (previous.course === next.course && previous.service === next.service) return previous
+        return {...next, lastCourse:backToLibrary && previous.course >= 0 ? previous.course : undefined}
       })
     }
     window.addEventListener('hashchange', followRoute)
     return () => window.removeEventListener('hashchange', followRoute)
   }, [])
-  if (route.course >= 0) return <CoursePage key={route.course} index={route.course} />
-  return <Home lastCourse={route.lastCourse} />
+
+  return <>
+    {route.service >= 0 ? <ServicePage key={route.service} index={route.service} book={setBooking} />
+      : route.course >= 0 ? <CoursePage key={route.course} index={route.course} />
+      : <Home lastCourse={route.lastCourse} setBooking={setBooking} />}
+    {booking !== null && <Booking initial={booking} close={() => setBooking(null)} />}
+  </>
 }

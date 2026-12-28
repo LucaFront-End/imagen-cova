@@ -1,4 +1,4 @@
-# Imagen Cova · Dirección de arte
+﻿# Imagen Cova · Dirección de arte
 
 Las fotos y las piezas de composición se generaron para esta propuesta con la herramienta integrada image_gen. El logotipo es una composición tipográfica. El abanico está construido en CSS. Se conservan las instrucciones originales de generación en inglés.
 
@@ -48,7 +48,7 @@ Overhead still life of a fashion stylist’s work table. A half open large magaz
 
 ## Galería de asesorías
 
-Para cada una de las seis imágenes nuevas se usó la herramienta integrada image_gen con el texto común seguido de la descripción individual. La sexta asesoría, Fondo de armario, conserva la foto del perchero. Todos los archivos se guardaron en `D:\Workspace\Assets\Imagencova\src\images\`.
+Para cada una de las seis imágenes nuevas se usó la herramienta integrada image_gen con el texto común seguido de la descripción individual. La sexta asesoría, Fondo de armario, conserva la foto del perchero. Todos los archivos se guardaron en `src/images/`.
 
 ### Texto común
 
@@ -156,3 +156,43 @@ UPPER LEFT: Viewed directly from above, a beautiful physical fan deck of individ
 UPPER RIGHT: One beautifully tailored dark slate blue-gray suit blazer with structured shoulders, crisp notch lapels and a small folded white pocket square. One garment alone, frontal ghost mannequin product shot of the entire jacket including sleeves. Empty inside. No body, hanger, shirt, pants or tie.
 LOWER LEFT: One compact formal place setting viewed directly from above, round white porcelain dinner plate with a delicate fine gold rim, neatly folded burgundy linen napkin on the plate, a polished silver fork immediately to the left and a polished silver knife immediately to the right. The plate, napkin and two utensils form one close arrangement with no table, no placemat, only transparent alpha.
 LOWER RIGHT: One luxury open gold powder compact containing coral blush, the hinged lid propped open with a round silver mirror catching a soft clean highlight. A soft professional blush brush with a black handle and gold ferrule rests diagonally along the lower edge of the compact. The two items form one beautiful tight group, seen from a high three-quarter angle.
+
+## Páginas individuales de asesoría
+
+Recursos editoriales creados con ImageGen integrado. Se exportaron a WebP en `src/images/`. Las imágenes ilustran los ejemplos de asesoría. El collage, las telas y el tríptico usan la fotografía del resto de la colección. El movimiento, el color del pañuelo, las etiquetas y los controles se componen en la interfaz.
+
+### Morfología corporal
+
+`src/images/maniqui.webp` con fondo transparente.
+
+A single luxury French dressmaker's mannequin in a couture studio, photographed exactly straight on, on a completely TRANSPARENT alpha cutout background as a fashion atelier web asset. Vertical portrait 2:3 shape. Centered optically, large, occupies 95% of image height. An antique natural linen cream torso dress form with a turned brass finial at top of neck, fitted with a beautiful sleeveless sculptural champagne-ivory duchesse satin midi dress. Fitted paneled bodice with two wide straps and a shallow square neckline, well-defined sewn natural waist seam without any belt, flowing into dramatic architectural A-line skirt, soft broad box pleats, fishtail-free, falls to mid calf with an entirely visible even hem. Draped folds in luxurious rich luminous silk and subtle tailoring seams, realistic fabric texture, naturally proportioned. Small slim vertical brass support pole from under the center of the hem down to the lower edge. Both arm openings, shoulders, waist, and the full silhouette are distinct, clean and symmetrically frontal. Warm softbox light from the upper left, sculpted shadows on the right hand side, tonal shadows folded in the satin. Extremely photoreal studio product photography, rich real textures and physical materials. A complete isolated object, no person, no arms, no legs, no head, no necklace or ornaments, no ribbons or belts, no tape measures, no text, no surrounding sets, no shadow on any background.
+
+### Personal shopping
+
+`src/images/bolsa-cova.webp` con fondo transparente.
+
+A single technical front three-quarter studio product photograph of a deluxe, sculptural department-store paper shopping bag. Square image with real transparent alpha background. A beautiful deep cherry burgundy matte textured heavy paper boutique shopping bag with two elegant arched matching wine-red silky rope handles. Slightly open flaring top, a few folds of soft ivory tissue paper peeking out under the handles. Near frontal view, turned JUST slightly so you see the broad front and a narrow darker folded gusset on the RIGHT. The front has only the word "COVA" in beautifully spaced, sharp tall uppercase Bodoni serif gold foil letters perfectly centered on the front. No other text or patterns. The surface of the bag has subtle natural paper texture, brushed sunlight from the top left, subtle folds near bottom. The bag is slightly wider than tall excluding handles. Warm sunlight shining in from the side. High-end, elegant, extremely realistic, expensive luxury fashion still life photography. Entire bag and handles completely visible in the frame, isolated on TRANSPARENT background, no surfaces, absolutely no other objects, no people, no ground shadow.
+
+### Fondo de armario
+
+`src/images/percha-0.webp`, `src/images/percha-1.webp` y `src/images/percha-2.webp` son las tres piezas separadas.
+
+Herramienta integrada image_gen con transparencia activada. Archivo resultante PNG RGBA de 1536 × 1024 px.
+
+#### Prompt
+
+Create one landscape 3:2 PNG asset sheet with a genuinely transparent alpha background, three independent photorealistic luxury women's fashion cutouts arranged in three equal-width vertical columns, aligned to centers at 16.67%, 50%, 83.33% of sheet width. Exactly THREE garments, EACH hanging individually from its own thin dark walnut wooden clothes hanger, with a fully visible curved brass gold metal hook opening to the left, hooks aligned at the same height near the top. All hangers and clothes face directly forward. Every individual garment, hook, sleeve, cuff and hem must be completely inside its column. Keep clear fully transparent vertical gutters centered at 1/3 and 2/3 of the width, at least 4% wide each, with equal transparent breathing room at the outer edges. Leave transparent margin above each hook and below hems. All three appear at the same physical scale. Left: a tailored ivory cotton poplin women's button-down long-sleeve shirt, refined pointed collar, delicate shell buttons, hanging straight sleeves with button cuffs, softly curved untucked shirt hem. Middle: an impeccably tailored warm camel wool women's blazer, classic notch lapels, single-breasted, long slim sleeves hanging naturally at the sides, tonal buttons and two horizontal flap pockets. Right: a beautiful deep burgundy bias-cut silk satin midi slip dress, elegant thin spaghetti straps placed on the hanger, graceful cowl neck, natural fluid drape and luminous flowing folds. The midi dress should hang noticeably longer than the two tops and reach nearly to the bottom margin. Luxury realistic e-commerce photography, diffused warm studio light from top left, beautiful tactile material detail and natural understated fabric shadows. Exquisite precision, sharp clean contours for individual extraction. Nothing else. No people or mannequins, no hands, no floating fabric, no rack, no rod, no wire, no extra objects, no typography, no branding, no tags, no floor or backdrop, no cast shadows around the silhouettes. Transparent empty pixels everywhere outside the garments and hangers, including all spaces inside and between the hooks. No fake checkerboard.
+
+### Visagismo
+
+`src/images/rostro.webp` y los tres armazones `src/images/lentes-0.webp`, `src/images/lentes-1.webp` y `src/images/lentes-2.webp`.
+
+Ambas imágenes se generaron con image_gen integrado. La foto se solicitó con fondo opaco y la lámina con fondo transparente.
+
+#### rostro.png
+
+Vertical 4:5 portrait, one exceptional realistic luxury eyewear campaign portrait of a 32 year old Mexican woman before fitting her glasses. No glasses, no eyewear whatsoever. Essential precision: a totally straight front view, head completely upright and level with no tilt and no turn, nose and mouth exactly on central vertical axis, both ears visible equally, both eyes fully open looking directly into the lens, irises perfectly level on the same horizontal line. Long dark brown hair neatly swept straight back into a low bun behind the head with a clean hairline, no stray strands. Perfectly unobstructed face. Beautiful warm golden olive skin with natural pores, soft freckles, a few small beauty marks, striking expressive soft dark eyes, softly defined brows, natural muted matte rose lips with just a hint of a confident smile. A sculptural smooth gold earring at each ear, tailored dark espresso blazer on shoulders. Close-up head and shoulders view, face very large centered in the frame, include the whole head with a small margin above hair and a little of both shoulders at the bottom. Minimal warm beige taupe plain seamless studio backdrop. Luxurious natural golden late afternoon sunlight softly skimming from the left, gentle fill on the far side, both eyes equally clear, no cast shadows on face. Sophisticated high-end editorial photograph, 105mm studio lens, beautiful realistic unretouched skin texture with subtle 35mm film grain, refined and natural, direct and highly photoreal. No text, no graphic, no letters, no watermark, no glasses, no hands.
+
+#### armazones.png
+
+Create a tall 2:3 portrait transparent PNG decal sprite sheet of exactly three individual empty designer prescription eyewear front frames stacked VERTICALLY, one pair of glasses in each of three equally tall rows. Isolated on fully transparent alpha. Each entire single frame is centered left-to-right in its own row, each frame the exact same overall width almost full width of the canvas with comfortable left and right margins, and generous perfectly empty transparent horizontal gutters between the three pairs. These are just the fronts of optical frames for a virtual try-on layer. No lenses fitted, BOTH LENS HOLES MUST BE COMPLETELY EMPTY TRANSPARENT CUTOUTS, no glass, no tint, no haze, no reflections in the holes. No arms attached, no temples, no folded stems, nothing behind or within the open frames, no shadow. Perfectly straight-on frontal orthographic product photography, centered nose bridge and perfectly symmetric rims aligned level, no perspective, no angles, no tilt. TOP ROW: exquisite translucent amber and dark espresso tortoiseshell acetate softly angular subtle cat-eye optical frames, gently upswept corners, medium thickness. MIDDLE ROW: round optical frames in slim polished yellow gold metal with refined simple gold bridge, round open rims. BOTTOM ROW: thick classic rectangular glossy black acetate prescription frames, softly rounded corners. Highly realistic luxury eyewear, fine product details, crisp and clean edges, delicate studio highlights only on frame materials. Nothing else: no people, faces, letters, words, labels, branding, logos, text, background, ground plane, drop shadows, or checkerboard. All empty areas must have zero alpha, including the six interiors.

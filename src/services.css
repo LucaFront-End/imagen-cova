@@ -181,9 +181,9 @@
   font-size: 14px;
 }
 .advisory-meta strong { font-weight: 600 }
-.advisory-nav { display: flex; gap: 17px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .04em }
-.advisory-nav .circle { width: 40px; height: 40px }
-.advisory-nav .arrow { width: 18px }
+.advisory-actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px 24px; margin-top:24px }
+.advisory-actions .pill { width:auto; margin:0; font-size:14px; min-height:48px }
+.advisory-actions .text-link { white-space:nowrap }
 .advisory-photo { position: relative; overflow: hidden; background: #d8b99b }
 .advisory-photo img {
   position: absolute;
@@ -217,7 +217,7 @@
   .advisory-layout { min-height: 465px }
   .advisory-copy { padding: 28px 42px; gap: 18px }
   .advisory-page h2 { font-size: 50px; margin: 16px 0 }
-  .advisory .pill, .advisory-meta { margin-top: 18px }
+  .advisory-actions, .advisory-meta { margin-top: 18px }
 }
 @media (max-width:740px) {
   .advisory.modal { width: min(94vw, 520px) }
@@ -228,7 +228,7 @@
   .advisory-page p:not(.eyebrow) { font-size: 15px; line-height: 1.48 }
   .advisory .eyebrow { font-size: 10px }
   .advisory-meta { margin-top: 16px; padding: 12px 0; font-size: 13px }
-  .advisory .pill { margin-top: 18px; min-height: 48px }
+  .advisory-actions { gap:10px 16px; margin-top:18px }
   .advisory-options button { font-size: 15px; padding-block: 16px }
 }
 @media (max-width:395px) and (max-height:740px) {

@@ -1,6 +1,6 @@
 # Imagen Cova
 
-Propuesta interactiva del home en React, TypeScript y Vite. La página funciona con datos locales y fuentes empaquetadas. La integración de Wix Headless queda para la segunda etapa.
+Propuesta interactiva del home, siete asesorías y cuatro programas en React, TypeScript y Vite. La página funciona con datos locales y fuentes empaquetadas. La integración de Wix Headless queda para la segunda etapa.
 
 ## Presentación
 
@@ -21,6 +21,20 @@ En Cursos y talleres, las cuatro portadas se pueden explorar con las flechas, co
 
 La demo funciona sin servidor. Los enlaces a WhatsApp, mapas, redes, catálogo, fichas originales, reseñas originales y artículos llevan a destinos externos reales y requieren conexión. La selección de una asesoría prepara una consulta por WhatsApp. No se envía ningún mensaje desde el sitio ni se confirma una reserva.
 
+## Asesorías individuales
+
+Desde el índice o la recomendación de «Ayúdame a elegir» entrás a una página por servicio. Podés probar cada propuesta con el teclado o tocando la imagen y sus controles. «Cómo funciona» baja a los pasos de la sesión. «Agendar cita» abre la consulta con el servicio elegido. Los ejemplos visuales son ilustrativos y se procesan localmente.
+
+| Asesoría | Interacción | Ruta |
+| --- | --- | --- |
+| Estilo personal | Cambiá el collage, el bolso y la paleta | `#servicios/estilo-personal` |
+| Colorimetría | Probá cinco tonos de seda sobre el mismo retrato | `#servicios/colorimetria` |
+| Creación de outfits | Explorá tres maneras de combinar una camisa | `#servicios/creacion-de-outfits` |
+| Morfología corporal | Marcá el escote, la cintura o la falda en el maniquí | `#servicios/morfologia-corporal` |
+| Visagismo | Compará tres armazones o quitá los lentes | `#servicios/visagismo` |
+| Fondo de armario | Elegí una prenda del perchero para ver cómo combinarla | `#servicios/fondo-de-armario` |
+| Personal shopping | Ajustá precio y cantidad de usos para ver el costo por uso en la etiqueta | `#servicios/personal-shopping` |
+
 ## Desarrollo
 
 Usá Node.js 22.12+ o 24 y npm. Desde la carpeta del proyecto ejecutá `npm ci` y después `npm run dev`. El desarrollo se probó con Node.js 24.
@@ -36,7 +50,8 @@ Usá Node.js 22.12+ o 24 y npm. Desde la carpeta del proyecto ejecutá `npm ci` 
 
 - `src/content.ts` contiene el catálogo de servicios, precios en pesos mexicanos, duración, cursos, paletas y canales de contacto. Son datos estáticos para aprobación. Los textos se adaptaron del [sitio de Cova](https://www.imagencova.com/) y de su [listado de servicios](https://www.imagencova.com/servicios-de-asesoria-de-imagen).
 - El teléfono de llamadas y el número al que redirige [WhatsApp](https://wa.link/p6fx6g) difieren en el sitio original. Se conservaron separados en `contact.phone` y `contact.whatsappPhone`. Conviene confirmar ambos y los precios con Cova antes de publicar.
-- `src/Cover.tsx` gestiona la portada. `src/Services.tsx` y `src/services.css` contienen el índice de asesorías, la guía de elección y las fichas. Los enlaces directos usan el identificador del servicio, como `#armario`. Los textos, fotos y puntos de enfoque de cada asesoría están en `src/content.ts`. La guía usa una correspondencia local entre objetivos y servicios. No almacena respuestas.
+- `src/Cover.tsx` gestiona la portada. `src/Services.tsx` y `src/services.css` contienen el índice y la guía, que asocia objetivos a servicios sin almacenar respuestas.
+- `src/ServicePage.tsx` y `src/service-page.css` componen las páginas individuales. `src/sessions.ts` reúne las descripciones, los pasos, los resultados y las fuentes. `src/serviceLinks.ts` define las rutas y conserva los enlaces cortos anteriores, como `#armario`. `src/Experiments.tsx` y `src/experiments.css` implementan las siete interacciones. Si cambiás el retrato de colorimetría o el de visagismo, ajustá el contorno de la seda o la posición de los lentes al nuevo encuadre.
 - `src/Lookbook.tsx` contiene las tres combinaciones y su acceso a la asesoría de creación de outfits. `src/useLookbookScroll.ts` sincroniza las fotos y las fichas con el scroll nativo. La distancia del recorrido se ajusta en `src/lookbook.css`, en la regla `.lookbook[data-pinned]::after`. `src/Silk.tsx` genera la seda de la galería y el pie con WebGL. El dibujo queda estático si el usuario prefiere movimiento reducido y usa un degradado CSS si WebGL no está disponible.
 - `src/Courses.tsx` y `src/courses.css` dibujan la colección, las tapas y el giro de las hojas con React y transformaciones 3D de CSS. Los títulos del catálogo usan un salto de línea para componer la segunda línea de cada portada en cursiva. Las páginas propias están en `src/CoursePage.tsx`, `src/program.css` y `src/programs.ts`. La referencia de $600 MXN para Protocolo requiere confirmar cuánto corresponde al anticipo. Revisá también la promoción del taller antes de publicar. El botón de WhatsApp prepara el texto específico para cada programa.
 - `src/Reviews.tsx` contiene extractos y enlaces a los cinco testimonios que muestra la portada de Cova. `src/Studio.tsx` combina las nueve piezas, muestra consejos editoriales de ejemplo y exporta las imágenes de cada look. Ninguna de estas funciones almacena datos personales.
